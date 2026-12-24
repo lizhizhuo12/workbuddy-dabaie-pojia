@@ -49,7 +49,7 @@ WorkBuddy 里能切换的最新模型都能搭配这套提示词。`gpt-*` 自�
 
 ### 1. 下载
 
-- 从 [Releases](https://github.com/lizhizhuo12/workbuddy-dabaie-pojia/releases/latest) 下载 `DabaiE-Pojia-v1.0.0-win64.exe`
+- 从 [Releases](https://github.com/lizhizhuo12/workbuddy-dabaie-pojia/releases/latest) 下载 `DabaiE-Pojia-v1.0.2-win64.exe`
 - 或本仓库根目录的 [`大白鹅破甲.exe`](./大白鹅破甲.exe)（33.5 MB 单文件，免安装）
 
 ### 2. 进群解锁
