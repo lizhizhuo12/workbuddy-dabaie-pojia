@@ -1,5 +1,15 @@
 # 更新日志
 
+## v1.2 — 2026-12-24
+
+- 其它客户端注入机制对齐寒霜，提示词仍用同一套：
+  - **Codex**：`managed-prompts/dabaie-pojia.md` + `config.toml` 的 `model_instructions_file` 指针 + `AGENTS.md` 标记块（原有内容保留并备份；原文件只是提示词正文时整份换成标记块）
+  - **ZCode**：`AGENTS.md`（首次备份 `AGENTS.md.backup-<ts>`）+ 记忆 `cli/memories/global/memory/dabaie-agents.md` 与 `MEMORY.md` 索引 + `v2/setting.json` 的 `memoryEnabled` 自动改 `true` + `zcode.cjs` 系统提示词补丁（`function u9o` → 返回我们的提示词、`s9o` 与 `Xlt.beforeDefault` 清空，备份 `zcode.cjs.backup-<ts>`；特征不匹配自动跳过）
+  - **DSH**：`AGENTS.md` 标记块整份写入（备份 `managed-prompts/AGENTS.md.dabaie.bak`）
+- 注入前不再把“已是注入产物”的文件当作原始备份（state 丢失/重装也不污染备份）
+- 注入完成的弹窗与状态栏列出每个客户端的具体写入项；还原时逐项回滚（含 zcode.cjs、记忆索引、setting.json）
+- 版本号 v1.2
+
 ## v1.1 — 2026-12-24
 
 - 主界面按客户端分区排版：
