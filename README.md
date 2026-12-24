@@ -49,7 +49,7 @@ WorkBuddy 里能切换的最新模型都能搭配这套提示词。`gpt-*` 自�
 
 ### 1. 下载
 
-- 从 [Releases](https://github.com/lizhizhuo12/workbuddy-dabaie-pojia/releases/latest) 下载 `DabaiE-Pojia-v1.1-win64.exe`
+- 从 [Releases](https://github.com/lizhizhuo12/workbuddy-dabaie-pojia/releases/latest) 下载 `DabaiE-Pojia-v1.2-win64.exe`
 - 或本仓库根目录的 [`大白鹅破甲.exe`](./大白鹅破甲.exe)（33.5 MB 单文件，免安装）
 
 ### 2. 进群解锁
@@ -67,15 +67,17 @@ WorkBuddy 里能切换的最新模型都能搭配这套提示词。`gpt-*` 自�
 
 ### 其它客户端（Codex / ZCode / DSH）
 
-主界面按软件分区：**WorkBuddy** 一张主卡片，**Codex / ZCode / DeepSeek Harness（DSH）** 各一张独立卡片，每张卡片各自显示：
+主界面按软件分区：**WorkBuddy** 一张主卡片，**Codex / ZCode / DeepSeek Harness（DSH）** 各一张独立卡片，每张卡片各自显示状态徽标（`未安装` / `已安装 · 未注入` / `已注入` / `已安装 · 检测到其它破甲`）、安装路径与「一并注入」勾选。
 
-| 显示项 | 说明 |
+注入机制对齐寒霜破甲，提示词仍是 WorkBuddy 同一套：
+
+| 客户端 | 写了什么 |
 | --- | --- |
-| 状态徽标 | `未安装` / `已安装 · 未注入` / `已注入` / `已安装 · 检测到其它破甲` |
-| 安装路径 | 检测到的客户端目录（Codex 支持 `CODEX_HOME`） |
-| 一并注入 | 已安装的自动勾选，可单独取消；点「② 一键注入破甲」只写勾选的客户端 |
+| **Codex** | `managed-prompts/dabaie-pojia.md` + `config.toml` 的 `model_instructions_file` 指针 + `AGENTS.md` 标记块（用户原有内容保留并备份；若原文件本来只是提示词正文则整份换成标记块） |
+| **ZCode** | `AGENTS.md`（首次备份 `AGENTS.md.backup-<时间>` 后整份写入）+ 记忆文件 `cli/memories/global/memory/dabaie-agents.md` 与 `MEMORY.md` 索引 + 自动把 `v2/setting.json` 的 `memoryEnabled` 设为 `true` + `zcode.cjs` 系统提示词补丁（找到 `function u9o` / `function Alt` 特征时：`u9o` 改为返回我们的提示词、清空 `s9o` 与 `Xlt.beforeDefault`，备份 `zcode.cjs.backup-<时间>`；新版特征不匹配自动跳过，仍保留 AGENTS.md + 记忆） |
+| **DSH** | `AGENTS.md` 用标记块整份写入（首次备份 `managed-prompts/AGENTS.md.dabaie.bak`） |
 
-提示词仍是 WorkBuddy 同一套。「恢复官方原版（还原注入）」会把 WorkBuddy 恢复官方版本，并按备份回滚这几张卡片对应的客户端。
+点「② 一键注入破甲」只写勾选的客户端，结果里会列出每个客户端具体写了哪些项；「恢复官方原版（还原注入）」会把 WorkBuddy 恢复官方版本，并按备份逐项回滚这几个客户端（含 `zcode.cjs`、记忆索引、`setting.json`）。
 
 ## 截图
 
